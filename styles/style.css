@@ -1,0 +1,195 @@
+/* Genel Ayarlar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+}
+
+/* Navbar Flexbox Yapısı (Yönerge Madde 14) */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #333;
+    color: white;
+    padding: 1rem 5%;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Responsive Tasarım (Yönerge Madde 6) */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+    }
+    .nav-links {
+        margin-top: 10px;
+    }
+}
+
+/* Footer (Yönerge Madde 4) */
+.footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: #f4f4f4;
+    margin-top: 20px;
+}
+
+/* Ürün Listeleme Alanı (Yönerge Madde 14) */
+.product-grid {
+    display: flex;
+    flex-wrap: wrap; /* Sığmayan ürünler alt satıra geçer */
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.product-card {
+    flex: 0 1 250px; /* Esnek ama 250px civarında kalır */
+    border: 1px solid #ddd;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+    transition: transform 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+/* Yardımcı Sınıf */
+.hidden {
+    display: none;
+}
+
+/* Ürün Detay Flex Yapısı */
+.product-detail-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 50px 5%;
+    align-items: center;
+}
+
+.detail-img {
+    flex: 1 1 400px;
+}
+
+.detail-info {
+    flex: 1 1 300px;
+}
+
+/* İletişim Formu Tasarımı */
+.contact-form-flex {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+    margin: 0 auto;
+    gap: 15px;
+    padding: 20px;
+}
+
+input, textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #333;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+button:hover {
+    background-color: #555;
+}
+
+/* Sepet Sayfası Tasarımı */
+.cart-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 20px;
+}
+
+.cart-items {
+    flex: 2 1 400px; /* Ürün listesi daha geniş alan kaplar */
+    border: 1px solid #eee;
+    padding: 15px;
+}
+
+.cart-summary {
+    flex: 1 1 250px; /* Özet kısmı daha dar */
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    height: fit-content;
+}
+
+.checkout-btn {
+    width: 100%;
+    margin-top: 15px;
+    background-color: #27ae60;
+}
+
+/* Ürünlerin yan yana dizildiği ana kapsayıcı */
+.product-flex-layout {
+    display: flex; /* Flexbox'ı etkinleştirir */
+    flex-wrap: wrap; /* Ürünler sığmazsa alt satıra geçer (Responsive kuralı - Madde 6, 10) */
+    justify-content: center; /* Kartları ortalar */
+    gap: 20px; /* Kartlar arası boşluk */
+    padding: 20px;
+}
+
+/* Her bir ürün kartının genişlik ayarı */
+.product-card {
+    flex: 0 1 250px; /* Büyüme: 0, Küçülme: 1, Temel Genişlik: 250px */
+    border: 1px solid #eee;
+    padding: 15px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+/* Ürün Detay Sayfası Resim Ayarları */
+
+/* 1. Resmin içinde bulunduğu kutuyu sınırlayalım */
+.detail-img {
+    flex: 1 1 400px; /* Esneklik veriyoruz ama 400px civarında kalmasını istiyoruz */
+    max-width: 400px; /* Kutunun maksimum genişliği 500px olsun */
+    margin: 0 auto; /* Eğer kutu küçük kalırsa ortalansın */
+}
+
+/* 2. Resmin kendisinin kutudan taşmasını engelleyelim */
+.detail-img img {
+    width: 100%; /* Kutunun genişliğine tamamen yayılsın */
+    height: auto; /* Genişlik değiştikçe oran bozulmadan yükseklik ayarlansın */
+    border-radius: 8px; /* Köşeleri hafif yuvarlatmak butik sitelere şıklık katar */
+    object-fit: cover; /* Resmin kutu içine düzgün yerleşmesini sağlar */
+}
